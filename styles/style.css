@@ -1,5 +1,482 @@
 /* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
 
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  background-color: var(--bg-color);
+  background-image: var(--bg-image);
+  background-size: cover; /*растягивает на всю область*/
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /*фиксирует фон*/
+  font-family: var(--font-family);
+  color: var(--text-color);
+}
+
+/* -------- Общие классы -------- */
+
+/* плашка: фон и цвет текста для всех схожих заголовков */
+.title-decor {
+  background-color: var(--accent-color); /* заливка акцентным цветом*/
+  color: var(--title-decor-color);
+}
+
+/* ----- Декоративные уголки ----- */
+.decorated-zone {
+  position: relative;
+}
+
+.decorated-zone::before, /*перед блоком*/
+.decorated-zone::after {
+  /*после блока*/
+  content: '';
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  border: 0 solid var(--ui-color);
+  pointer-events: none; /*уголок «прозрачный» для взаимодействия*/
+}
+
+.decorated-zone::before {
+  /* правый верх */
+  top: 10px;
+  right: 10px;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.decorated-zone::after {
+  /* левый низ */
+  bottom: 10px;
+  left: 10px;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+/* -------- Состояния ссылок и кнопок -------- */
+
+a:focus,
+button:focus {
+  outline: none; /* убираем контур при клике */
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 1px solid currentColor; /* контур только при навигации с клавиатуры */
+}
+
+button:disabled {
+  pointer-events: none; /* активная кнопка темы не реагирует на мышь */
+}
+
+/* -------- Шапка (телефон) -------- */
+
+.header {
+  height: 100vh;
+  height: 100dvh; /* высота с учётом адресной строки на тл */
+  min-height: 668px; /* минимум из мобильного макета */
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* меню | заголовок | параграф */
+  padding: 75px 10px 66px;
+  row-gap: clamp(10px, 3vh, 30px); /* от 10px до 30px, растёт с высотой окна */
+}
+
+.header__theme-menu {
+  grid-row: 1;
+  justify-self: end; /* прижато к правому краю */
+  position: relative; /* подгоняем под макет */
+  bottom: 1px; /* подгоняем под макет */
+}
+
+.header__theme-menu-list {
+  margin: 0; /* сбрасываем стандартные отступы списка */
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.header__theme-menu-button {
+  position: relative; /*для подчеркивания*/
+  width: 70px;
+  height: 26px;
+  padding: 0 13px;
+  border: 1px solid transparent; /*прозрачная*/
+  background: none; /* убираем стандартный фон */
+  font-weight: 400;
+  font-size: var(--font-size-base);
+  line-height: 100%;
+  text-align: center;
+  color: var(--ui-color);
+  cursor: pointer;
+  text-transform: lowercase; /* в HTML «День», на макете «день» */
+}
+
+.header__theme-menu-button_active {
+  border-color: var(--ui-color); /* рамка у выбранной темы */
+}
+
+.header__theme-menu-button:hover {
+  border: 1px solid color-mix(in srgb, var(--ui-color) 40%, transparent);
+}
+
+.header__theme-menu-button:focus-visible {
+  outline: none;
+}
+
+.header__theme-menu-button:focus-visible::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0; /* линия на всю ширину кнопки */
+  bottom: 0;
+  height: 1px;
+  background-color: currentColor;
+}
+
+/* ----- Заголовок ----- */
+.header__title {
+  grid-row: 2;
+  align-self: center; /* по вертикали по центру свободного места */
+  justify-self: start; /* у левого края */
+  position: relative; /* подгоняем под макет */
+  top: 5px; /* подгоняем под макет */
+  font-weight: 700;
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  line-height: 83%;
+  color: var(--title-color);
+  text-shadow: 4px 4px 0 var(--accent-color);
+}
+
+/* ----- Параграф ----- */
+.header__text {
+  grid-row: 3;
+  align-self: end;
+  font-weight: 700;
+  font-size: var(--font-size-base);
+  line-height: 130%;
+  /* фон и цвет #000028 приходят из класса .title-decor */
+}
+
+/* REC: в основной (тёмной) теме виден, светлая скрывает его в light.css */
+
+/* ----- REC ----- */
+.header__rec {
+  position: absolute;
+  top: 10px;
+  right: 19px;
+  color: var(--accent-color);
+  font-weight: 400;
+  font-size: var(--font-size-base);
+  line-height: 139%;
+  text-align: center;
+}
+
+/* ----- Декоративная точка ----- */
+.header__rec::after {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 100%;
+  background-color: var(--accent-color);
+  box-shadow: 0 0 4px 2px var(--accent-color);
+  vertical-align: middle;
+  margin-left: 10px;
+}
+
+/* -------- Секции -------- */
+
+.content-section {
+  padding: 50px 10px 0;
+}
+
+.content-section:first-child {
+  padding-top: 40px; /* у первой секции 40px */
+}
+
+.card:not(:last-of-type) {
+  margin-bottom: 20px; /* отступ между карточками, кроме последней */
+}
+
+.section__title {
+  margin-bottom: 20px;
+  font-weight: 700;
+  font-size: var(--font-size-base);
+  line-height: 130%;
+  color: var(--ui-color);
+}
+
+.section__title_type_decor {
+  color: var(--title-decor-color); /* текст на розовой плашке */
+  margin-bottom: 10px;
+}
+
+/* -------- Карточки -------- */
+
+.card__title {
+  font-weight: 700;
+  font-size: var(--font-size-base);
+  line-height: 130%;
+}
+
+.card__title_weight_regular {
+  /* "Представьте небо..." */
+  font-weight: 400;
+}
+
+.card__title_type_subsection {
+  /* "5 простых советов" */
+  margin-bottom: 20px;
+}
+
+.card__text {
+  font-weight: 400;
+  font-size: var(--font-size-base);
+  line-height: 130%;
+  color: var(--text-color);
+}
+
+.card__title + .card__text,
+.card__text + .card__text {
+  margin-top: 10px; /* отступ работает при любом числе параграфов */
+}
+
+/* -------- Ссылка -------- */
+
+.link {
+  text-decoration: none;
+  color: inherit;
+  text-shadow: 2px 1px 0 var(--accent-color);
+}
+
+.link:hover {
+  box-shadow: 0 1px 0 currentColor;
+}
+
+.link:focus-visible {
+  outline: 1px solid currentColor; /* рамка с клавы */
+}
+
+/* -------- Галерея -------- */
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr; /* телефон: друг под другом */
+  gap: 10px;
+}
+
+.gallery__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  min-width: 0; /* картинка не раздувает ячейку грида */
+  min-height: 0;
+}
+
+/* -------- Подвал -------- */
+
+.footer {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 668px;
+  display: grid;
+  place-items: center;
+  margin-top: 40px; /*внешний отступ от последней секции*/
+  padding: 10px;
+}
+
+.footer__title {
+  text-align: center;
+  font-weight: 700;
+  font-size: clamp(
+    7.25rem,
+    7.0115rem + 1.0178vw,
+    7.5rem
+  ); /* 116px → 120px, как у h1 в шапке */
+  line-height: 83%;
+  color: var(--title-color);
+  text-shadow: 2px 2px 0 var(--accent-color);
+}
+
+/* ==========================================================
+   Планшет: от 768px (макет 768 × 1024)
+   ========================================================== */
+
+@media (min-width: 768px) {
+  
+  .decorated-zone::before {
+    top: 20px;
+    right: 20px;
+  }
+
+  .decorated-zone::after {
+    bottom: 20px;
+    left: 20px;
+  }
+
+  .header {
+    height: auto;
+    min-height: 1024px;
+    padding: 192px 20px 183px;
+  }
+
+  .header__title {
+    margin-inline-start: -20px; /*без отступа слева*/
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  }
+
+  .header__text {
+    /* p - на пол экрана, прижат справа */
+    width: 50%;
+    justify-self: end;
+  }
+
+  .header__rec {
+    top: 20px;
+    right: 29px;
+  }
+
+  .content-section {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 20px;
+    align-content: start;
+    padding: 80px 20px 0;
+  }
+
+  .content-section:first-child {
+    padding-top: 60px;
+  }
+
+  .section__title {
+    grid-column: 1;
+    grid-row: 1 / span 10; /* заголовок «растянут» на много строк и не раздувает первую */
+  }
+
+  /* карточки и «5 простых советов»: колонки 2-3 */
+  .content-section > .card,
+  .content-section > .card__title_type_subsection {
+    grid-column: 2 / 4;
+    align-self: start; /* фон по высоте текста */
+  }
+
+  /* «Что снижает…»: заголовок в первой строке, карточки под ним */
+  .content-section_type_causes > .section__title {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .content-section_type_causes > .card {
+    grid-column: 1 / -1;
+  }
+
+  /* «А можно в картинках?»: плашка на всю ширину */
+  .content-section_type_gallery > .section__title {
+    grid-column: 1 / -1; /* на всю ширину: три колонки */
+    grid-row: 1; /* одна строка, без span 10 */
+    align-self: start;
+  }
+
+  .content-section_type_gallery > .gallery {
+    grid-column: 1 / -1;
+    grid-row: 2; /* галерея строго под плашкой */
+  }
+
+  .section__title_type_decor {
+    margin-bottom: 20px;
+    grid-column: 1 / 4;
+  }
+
+  .gallery {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 26fr 30fr 43fr;
+    aspect-ratio: 1 / 1.06;
+    gap: 20px;
+  }
+
+  .gallery__image:nth-child(1) {
+    grid-column: 1 / 3;
+    grid-row: 1;
+  }
+
+  .gallery__image:nth-child(2) {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+
+  .gallery__image:nth-child(3) {
+    grid-column: 1;
+    grid-row: 2 / 4;
+  }
+
+  .gallery__image:nth-child(4) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .gallery__image:nth-child(5) {
+    grid-column: 2 / 4;
+    grid-row: 3;
+  }
+
+  .footer {
+    height: auto;
+    min-height: 1024px;
+    margin-top: 60px;
+    padding: 20px;
+  }
+
+  .footer__title {
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  }
+}
+
+/* ==========================================================
+   Десктоп: от 1024px (макет 1024 × 768)
+   ========================================================== */
+
+@media (min-width: 1024px) {
+
+  .header {
+    min-height: 768px;
+    padding: 20px 20px 134px;
+  }
+
+  .header__title {
+    position: relative;
+    align-self: center;
+    top: 80px;
+  }
+
+  .header__theme-menu {
+    justify-self: center;
+  }
+
+  .header__theme-menu-list {
+    display: flex;
+    gap: 10px;
+  }
+
+  .content-section_type_causes > .card {
+    grid-row: 2; /* все три карточки во второй строке*/
+    margin-bottom: 0;
+    align-self: start;
+  }
+
+  .content-section_type_causes > .card:nth-of-type(1) {
+    grid-column: 1;
+  }
+
+  .content-section_type_causes > .card:nth-of-type(2) {
+    grid-column: 2;
+  }
+
+  .content-section_type_causes > .card:nth-of-type(3) {
+    grid-column: 3;
+  }
+
+  .footer {
+    min-height: 768px;
+  }
 }

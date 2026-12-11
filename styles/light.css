@@ -9,4 +9,31 @@
     Так стили написанные ниже будут иметь больший вес,
     чем стили в медиазапросе предпочтений пользователя
   */
+  --bg-color: #ff8dcb;
+  --text-color: #353430;
+  --accent-color: #ff8dcb;
+  --ui-color: #353430;
+  --title-color: #ffc2e6;
+  --title-decor-color: #353430;
+  --bg-image: url('../images/cover-image-light.png');
+}
+
+:root.theme-light .header__rec {
+  display: none;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-color: #ff8dcb;
+    --text-color: #353430;
+    --accent-color: #ff8dcb;
+    --ui-color: #353430;
+    --title-color: #ffc2e6;
+    --title-decor-color: #353430;
+    --bg-image: url('../images/cover-image-light.png');
+  }
+
+  :root .header__rec {
+    display: none;
+  }
 }
